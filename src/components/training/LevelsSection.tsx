@@ -10,7 +10,9 @@ const LEVELS = [
     number: "01 / BEGINNER",
     name: "Beginner",
     line: "Balance and basics",
+    // Stock photo on purpose: level labels shouldn't sit on real students' photos.
     image: "/images/skate_wheels.jpg",
+    position: "object-center",
     alt: "Speed skate wheels for beginners balance training",
     isCompetitive: false,
   },
@@ -19,6 +21,7 @@ const LEVELS = [
     name: "Intermediate",
     line: "Turns and rhythm",
     image: "/images/team_track.jpg",
+    position: "object-center",
     alt: "Intermediate skaters practicing track turns and rhythm",
     isCompetitive: false,
   },
@@ -27,6 +30,7 @@ const LEVELS = [
     name: "Competitive",
     line: "Speed and racing",
     image: "/images/curve_race.jpg",
+    position: "object-center",
     alt: "Competitive skaters in high velocity race pack",
     isCompetitive: true,
   },
@@ -76,7 +80,7 @@ export default function LevelsSection() {
                   alt={level.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-center group-hover:scale-106 transition-transform duration-[1200ms] ease-out"
+                  className={`object-cover ${level.position} group-hover:scale-106 transition-transform duration-[1200ms] ease-out`}
                 />
               </div>
             </div>

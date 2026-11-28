@@ -24,13 +24,13 @@ export default function ContactPage() {
         {/* Speed Skating Background Photo */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/curve_race.jpg"
-            alt="Inline speed skaters navigating banked curves in competitive training"
+            src="/images/boy_nice_still.jpeg"
+            alt="Academy skater in a low racing stance on the track"
             fill
             priority
             sizes="100vw"
             className="object-cover"
-            style={{ objectPosition: "center center" }}
+            style={{ objectPosition: "center 65%" }}
           />
           {/* Directional scrim: dark on left behind text, clear on right */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220]/95 via-[#0B1220]/80 to-transparent sm:via-[#0B1220]/65 sm:to-transparent" />

@@ -9,44 +9,40 @@ interface GalleryImage {
   alt: string;
   caption: string;
   spanClass: string;
+  /** Tailwind object-position class; all photos are portrait so wide tiles need a focus point. */
+  position: string;
 }
 
+// Only photos not already used elsewhere on the Training page (hero + level cards).
+// Four tiles fill the 3-column grid exactly: [wide][tall] / [tall][wide].
 const GALLERY_IMAGES: GalleryImage[] = [
   {
-    src: "/images/hero_skater.jpg",
-    alt: "Speed skaters leaning into banked curve on track",
-    caption: "Banked Curve Velocity",
+    src: "/images/medal_awarding_pic.jpeg",
+    alt: "Coach placing a medal on an academy skater",
+    caption: "Medal Ceremony",
     spanClass: "col-span-1 md:col-span-2 aspect-[16/9] md:aspect-[21/10]",
+    position: "object-[center_38%]",
+  },
+  {
+    src: "/images/acheivements1.jpeg",
+    alt: "Girls on the podium at the Inter School Roller Skating Championship 2026",
+    caption: "Inter School Championship 2026",
+    spanClass: "col-span-1 aspect-[4/3] md:aspect-auto",
+    position: "object-[center_68%]",
   },
   {
     src: "/images/skating_achievements2.jpg",
-    alt: "Junior skaters celebrating medal victories",
+    alt: "Two academy skaters holding their trophies with their coach",
+    caption: "Trophy Winners",
+    spanClass: "col-span-1 aspect-[4/3] md:aspect-auto",
+    position: "object-[center_55%]",
+  },
+  {
+    src: "/images/achievements2.jpeg",
+    alt: "Junior skaters on the podium with medals and certificates",
     caption: "Podium Champions",
-    spanClass: "col-span-1 aspect-[4/3] md:aspect-[4/5]",
-  },
-  {
-    src: "/images/skate_wheels.jpg",
-    alt: "Close-up of competition inline speed skate wheels",
-    caption: "Chassis Alignment",
-    spanClass: "col-span-1 aspect-[4/3] md:aspect-[4/5]",
-  },
-  {
-    src: "/images/kids_skating_class.jpg",
-    alt: "Junior skaters training rhythm in outdoor park",
-    caption: "Morning Practice",
-    spanClass: "col-span-1 md:col-span-2 aspect-[16/9]",
-  },
-  {
-    src: "/images/curve_race.jpg",
-    alt: "Skaters navigating curve during paceline sprint",
-    caption: "Sprint Paceline",
-    spanClass: "col-span-1 aspect-[4/3] md:aspect-square",
-  },
-  {
-    src: "/images/skating_achievments1.jpeg",
-    alt: "State and district championship medals and trophies",
-    caption: "Medal Record",
-    spanClass: "col-span-1 aspect-[4/3] md:aspect-square",
+    spanClass: "col-span-1 md:col-span-2 aspect-[16/9] md:aspect-[21/10]",
+    position: "object-[center_66%]",
   },
 ];
 
@@ -111,7 +107,7 @@ export default function GalleryLightbox() {
                 alt={img.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover object-center group-hover:scale-106 transition-transform duration-700 ease-out"
+                className={`object-cover ${img.position} group-hover:scale-106 transition-transform duration-700 ease-out`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               

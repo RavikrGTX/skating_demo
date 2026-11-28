@@ -29,7 +29,7 @@ export default function VideoPlayer({
             isPlaying={activeVideoIndex === 0}
             onPlay={() => setActiveVideoIndex(0)}
             isFeatured={true}
-            fallbackImage="/images/hero_skater.jpg"
+            fallbackImage="/images/girls_race.jpeg"
           />
         </div>
       )}
@@ -42,7 +42,7 @@ export default function VideoPlayer({
             isPlaying={activeVideoIndex === 1}
             onPlay={() => setActiveVideoIndex(1)}
             isFeatured={false}
-            fallbackImage="/images/curve_race.jpg"
+            fallbackImage="/images/2kids_skating_compitition.jpeg"
           />
         </div>
       )}

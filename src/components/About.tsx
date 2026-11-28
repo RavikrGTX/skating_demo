@@ -42,10 +42,14 @@ export default function About() {
         {/* Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           
+          {/* Cards 01 & 02 use real portrait (3:4) photos, so the image sits beside the
+              text in a 4:5 frame — tall enough to show each skater from helmet to skates.
+              Anchored to the bottom so the skates are never cropped. */}
+
           {/* Card 01: Precision Stride */}
-          <Reveal direction="up" delay={80} className="lg:col-span-7">
-            <div className="group h-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="flex items-start justify-between mb-4">
+          <Reveal direction="up" delay={80} className="lg:col-span-6">
+            <div className="group h-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs grid grid-cols-1 sm:grid-cols-[1fr_1.25fr] gap-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="text-xs font-bold tracking-widest text-slate-400 uppercase">
                     01 / Foundation
@@ -63,48 +67,46 @@ export default function About() {
               </div>
 
               {/* Image Container with hover zoom */}
-              <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full rounded-2xl overflow-hidden bg-slate-100 mt-4">
+              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-100">
                 <Image
-                  src={IMAGES.skateWheels}
-                  alt="Precision inline skate wheels and frame setup"
+                  src={IMAGES.soloStride}
+                  alt="Academy skater holding a low, controlled racing stance on the track"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 30vw"
+                  className="object-cover object-bottom group-hover:scale-106 transition-transform duration-700 ease-out"
                 />
               </div>
             </div>
           </Reveal>
 
           {/* Card 02: Curve & Speed */}
-          <Reveal direction="up" delay={160} className="lg:col-span-5">
-            <div className="group h-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div>
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <span className="text-xs font-bold tracking-widest text-sky-600 uppercase">
-                      02 / Conditioning
-                    </span>
-                    <h3 className="font-heading text-2xl sm:text-3xl font-bold text-slate-950 mt-1">
-                      Curve &amp; Speed
-                    </h3>
-                    <p className="text-sm text-slate-600 mt-1 font-medium">
-                      Faster. Stronger. Safer.
-                    </p>
-                  </div>
-                  <div className="w-10 h-10 rounded-2xl bg-sky-50 border border-sky-200/70 flex items-center justify-center text-sky-600 shrink-0">
-                    <Zap className="w-5 h-5" />
-                  </div>
+          <Reveal direction="up" delay={160} className="lg:col-span-6">
+            <div className="group h-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs grid grid-cols-1 sm:grid-cols-[1fr_1.25fr] gap-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="text-xs font-bold tracking-widest text-sky-600 uppercase">
+                    02 / Conditioning
+                  </span>
+                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-slate-950 mt-1">
+                    Curve &amp; Speed
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1 font-medium">
+                    Faster. Stronger. Safer.
+                  </p>
+                </div>
+                <div className="w-10 h-10 rounded-2xl bg-sky-50 border border-sky-200/70 flex items-center justify-center text-sky-600 shrink-0">
+                  <Zap className="w-5 h-5" />
                 </div>
               </div>
 
               {/* Image Container with hover zoom */}
-              <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 mt-4">
+              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-100">
                 <Image
-                  src={IMAGES.curveRace}
-                  alt="Inline speed skaters racing into a track curve"
+                  src={IMAGES.sprintDuel}
+                  alt="Two young skaters racing side by side at the Inter School Championship"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 30vw"
+                  className="object-cover object-bottom group-hover:scale-106 transition-transform duration-700 ease-out"
                 />
               </div>
             </div>
@@ -118,11 +120,11 @@ export default function About() {
                 {/* Photo on left */}
                 <div className="lg:col-span-5 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100">
                   <Image
-                    src={IMAGES.achievements1}
-                    alt="Brilliant Speed Skating Academy championship achievements and medals"
+                    src={IMAGES.medalCeremony}
+                    alt="Coach awarding a medal to an academy skater at the Inter School Championship"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
+                    className="object-cover object-[center_40%] group-hover:scale-106 transition-transform duration-700 ease-out"
                   />
                 </div>
 

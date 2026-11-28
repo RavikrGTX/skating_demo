@@ -43,9 +43,11 @@ export default function Training() {
   }, []);
 
   // Multi-layer parallax calculations
-  // Background drifts downward (-35px to +35px) and slowly zooms
-  const bgTranslateY = prefersReducedMotion ? 0 : (scrollProgress - 0.5) * -50;
-  const bgScale = prefersReducedMotion ? 1 : 1.08 - scrollProgress * 0.05;
+  // Background drifts gently (-12px to +12px) with a light zoom. Kept small because the
+  // photo is near-square in a wide frame and is already cropped tight; scale must stay
+  // >= ~1.035 so the drift never exposes the frame edge.
+  const bgTranslateY = prefersReducedMotion ? 0 : (scrollProgress - 0.5) * -24;
+  const bgScale = prefersReducedMotion ? 1 : 1.05 - scrollProgress * 0.01;
 
   // Foreground card floats at counter-speed (+16px to -16px) for authentic 3D spatial depth
   const cardTranslateY = prefersReducedMotion ? 0 : (scrollProgress - 0.5) * 22;
@@ -98,11 +100,11 @@ export default function Training() {
                 }}
               >
                 <Image
-                  src="/images/hero_skater_3.jpg"
-                  alt="Inline speed skaters in training rhythm on track"
+                  src="/images/skating_achievments1.jpeg"
+                  alt="Academy skaters in team kit holding their trophies with their coach"
                   fill
                   sizes="(max-width: 1280px) 100vw, 1200px"
-                  className="object-cover object-center filter saturate-[1.08] brightness-[0.98]"
+                  className="object-cover object-[center_8%] filter saturate-[1.08] brightness-[0.98]"
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-black/20" />
@@ -198,11 +200,11 @@ export default function Training() {
                   <Reveal direction="left" delay={180} className="h-full">
                     <div className="group/img relative aspect-[4/3] sm:aspect-auto rounded-2xl overflow-hidden bg-slate-100 shadow-inner h-full min-h-[180px] sm:min-h-[220px]">
                       <Image
-                        src="/images/skating_achievements2.jpg"
-                        alt="Skaters celebrating at a skating competition"
+                        src="/images/achievements2.jpeg"
+                        alt="Young academy skaters on the podium with medals at the Inter School Championship"
                         fill
                         sizes="(max-width: 640px) 100vw, 240px"
-                        className="object-cover object-center transition-transform duration-[1200ms] ease-out group-hover/img:scale-106"
+                        className="object-cover object-[center_68%] transition-transform duration-[1200ms] ease-out group-hover/img:scale-106"
                       />
                       {/* Tiny glass caption on image */}
                       <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-[10px] font-medium tracking-wide text-white shadow-sm flex items-center gap-1.5">

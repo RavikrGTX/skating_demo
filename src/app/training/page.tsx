@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Skating Training in Hyderabad | Brilliant Speed Skating Academy",
     description: "Train. Improve. Race. Classes for every level in Hyderabad.",
-    images: ["/images/hero_skater_3.jpg"],
+    images: ["/images/skating_achievments1.jpeg"],
   },
 };
 
@@ -41,12 +41,12 @@ export default function TrainingPage() {
         {/* Full-width rounded image background with slow entrance zoom and dark gradient */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Image
-            src="/images/hero_skater_3.jpg"
-            alt="Inline speed skaters training in Hyderabad circuit"
+            src="/images/skating_achievments1.jpeg"
+            alt="Academy skaters in team kit holding their trophies with their coach"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center filter saturate-[1.05] brightness-[0.88]"
+            className="object-cover object-top filter saturate-[1.05] brightness-[0.88]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-black/35" />
         </div>

@@ -68,19 +68,19 @@ export default function Testimonials() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] w-full rounded-[2.5rem] overflow-hidden bg-slate-200 shadow-xl border border-white/60">
               <Image
-                src="/images/kids_skating_class.jpg"
-                alt="Kids learning inline skating with coaches and parents in skating academy"
+                src="/images/acheivements1.jpeg"
+                alt="Young academy skaters on the podium with medals and certificates at the Inter School Roller Skating Championship 2026"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-bottom"
+                className="object-cover object-[center_70%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
               
               {/* Bottom Inset Tag */}
               <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white text-xs">
                 <div className="bg-black/55 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
-                  <span className="font-semibold">Junior Skaters &amp; Beginners Training</span>
+                  <span className="font-semibold">Inter School Championship 2026</span>
                   <span className="text-white/70 ml-2">• Hyderabad</span>
                 </div>
               </div>

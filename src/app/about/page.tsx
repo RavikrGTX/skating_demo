@@ -37,8 +37,9 @@ const PILLARS = [
     label: "Aerodynamics",
     title: "Precision Stride Mechanics",
     desc: "Speed begins with posture. We train skaters in deliberate push angles, core stability, and high-velocity cadence.",
-    image: IMAGES.skateWheels,
-    alt: "Precision inline skate wheels and frame setup",
+    image: IMAGES.soloStride,
+    position: "object-bottom",
+    alt: "Academy skater holding a low, controlled racing stance",
     icon: Compass,
     accent: "amber",
   },
@@ -47,8 +48,9 @@ const PILLARS = [
     label: "Paceline Drills",
     title: "Track & Curve Dynamics",
     desc: "Mastering banked curves, corner acceleration, and drafting strategies without losing forward momentum.",
-    image: IMAGES.curveRace,
-    alt: "Inline speed skaters taking banked curves",
+    image: IMAGES.raceStart,
+    position: "object-bottom",
+    alt: "Two academy skaters sprinting side by side in a race",
     icon: Zap,
     accent: "sky",
   },
@@ -57,8 +59,9 @@ const PILLARS = [
     label: "Champions",
     title: "Resilience & Sportsmanship",
     desc: "Building fearless young athletes who thrive under competition pressure and embrace healthy athletic discipline.",
-    image: IMAGES.teamTrack,
-    alt: "Athletes training on track with coach",
+    image: IMAGES.sprintDuel,
+    position: "object-bottom",
+    alt: "Young skaters racing shoulder to shoulder at the Inter School Championship",
     icon: Trophy,
     accent: "emerald",
   },
@@ -75,12 +78,12 @@ export default function AboutPage() {
         {/* Cinematic Background Image with dark gradient */}
         <div className="absolute inset-0 z-0">
           <Image
-            src={IMAGES.hero}
-            alt="Inline speed skaters in Hyderabad racing at high velocity"
+            src={IMAGES.podiumGirls}
+            alt="Academy skaters on the podium at the Inter School Roller Skating Championship 2026, organised by Brilliant Speed Skating Academy"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center filter saturate-[1.05] brightness-[0.88]"
+            className="object-cover object-[center_47%] filter saturate-[1.05] brightness-[0.88]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-black/30" />
         </div>
@@ -167,8 +170,8 @@ export default function AboutPage() {
             const Icon = pillar.icon;
             return (
               <Reveal key={pillar.title} direction="up" delay={idx * 100}>
-                <div className="group h-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-                  <div>
+                <div className="group h-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row lg:flex-col justify-between gap-6 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                  <div className="sm:flex-1 lg:flex-none">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-bold tracking-widest text-slate-400 uppercase">
@@ -187,19 +190,20 @@ export default function AboutPage() {
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-slate-950 mb-2">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                       {pillar.desc}
                     </p>
                   </div>
 
-                  {/* Fixed Aspect Photo with smooth zoom */}
-                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100">
+                  {/* Portrait frame for the real portrait (3:4) photos: shows each skater
+                      head to skates. Beside the text on tablet, below it on phone/desktop. */}
+                  <div className="relative aspect-[4/5] lg:aspect-[5/6] w-full sm:w-[45%] sm:shrink-0 lg:w-full rounded-2xl overflow-hidden bg-slate-100">
                     <Image
                       src={pillar.image}
                       alt={pillar.alt}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 30vw"
-                      className="object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 30vw"
+                      className={`object-cover ${pillar.position} group-hover:scale-106 transition-transform duration-700 ease-out`}
                     />
                   </div>
                 </div>
@@ -218,11 +222,11 @@ export default function AboutPage() {
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <Reveal direction="up" delay={0} className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-md">
                 <Image
-                  src={IMAGES.achievements1}
-                  alt="Brilliant Speed Skating Academy trophy and medal achievements"
+                  src={IMAGES.trophiesPair}
+                  alt="Two academy skaters holding their trophies with their coach"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-[center_55%] hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[10px] font-semibold text-amber-300">
                   District &amp; State Medals
@@ -231,8 +235,8 @@ export default function AboutPage() {
 
               <Reveal direction="up" delay={120} className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-md mt-6 sm:mt-10">
                 <Image
-                  src="/images/skating_achievements2.jpg"
-                  alt="Student skaters celebrating podium victory"
+                  src={IMAGES.podiumBoys}
+                  alt="Young academy skaters celebrating on the podium"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover hover:scale-105 transition-transform duration-500"
